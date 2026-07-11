@@ -1,0 +1,13 @@
+package com.his.hisbackend.repository;
+
+import com.his.hisbackend.model.Contact;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface ContactRepository extends JpaRepository<Contact, Long> {
+    List<Contact> findByIsReadFalseOrderByCreatedAtDesc();
+    List<Contact> findAllByOrderByCreatedAtDesc();
+}

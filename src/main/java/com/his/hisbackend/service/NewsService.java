@@ -39,6 +39,9 @@ public class NewsService {
             news.setContent(newsDetails.getContent());
             news.setExcerpt(newsDetails.getExcerpt());
             news.setCategory(newsDetails.getCategory());
+            news.setSlug(newsDetails.getSlug());
+            news.setType(newsDetails.getType());
+            news.setEventDate(newsDetails.getEventDate());
             news.setImageUrl(newsDetails.getImageUrl());
             news.setIsPublished(newsDetails.getIsPublished());
             if (newsDetails.getIsPublished() && news.getPublishedAt() == null) {

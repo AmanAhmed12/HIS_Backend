@@ -2,10 +2,14 @@ package com.his.hisbackend.controller;
 
 import com.his.hisbackend.model.Achievement;
 import com.his.hisbackend.service.AchievementService;
+import com.his.hisbackend.service.CloudinaryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -13,9 +17,11 @@ import java.util.List;
 public class AchievementController {
     
     private final AchievementService achievementService;
+    private final CloudinaryService cloudinaryService;
     
-    public AchievementController(AchievementService achievementService) {
+    public AchievementController(AchievementService achievementService, CloudinaryService cloudinaryService) {
         this.achievementService = achievementService;
+        this.cloudinaryService = cloudinaryService;
     }
     
     @GetMapping("/public/achievements")
@@ -32,6 +38,16 @@ public class AchievementController {
     public ResponseEntity<Achievement> getAchievementById(@PathVariable Long id) {
         Achievement achievement = achievementService.getAchievementById(id);
         return achievement != null ? ResponseEntity.ok(achievement) : ResponseEntity.notFound().build();
+    }
+    
+    @PostMapping("/admin/achievements/upload")
+    public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("file") MultipartFile file) {
+        try {
+            String imageUrl = cloudinaryService.uploadImage(file);
+            return ResponseEntity.ok(Map.of("url", imageUrl));
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload image"));
+        }
     }
     
     @PostMapping("/admin/achievements")

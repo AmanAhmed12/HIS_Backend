@@ -14,15 +14,21 @@ public class News {
     
     @Column(nullable = false)
     private String title;
-    
+
     @Column(columnDefinition = "TEXT")
     private String content;
-    
+
     @Column(length = 500)
     private String excerpt;
-    
+
     private String category;
-    
+
+    private String slug;
+
+    private String type;
+
+    private String eventDate;
+
     private String imageUrl;
     
     @Column(name = "is_published")
@@ -87,6 +93,30 @@ public class News {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+
+    public String getSlug() {
+        return slug;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getEventDate() {
+        return eventDate;
+    }
+
+    public void setEventDate(String eventDate) {
+        this.eventDate = eventDate;
     }
 
     public String getImageUrl() {

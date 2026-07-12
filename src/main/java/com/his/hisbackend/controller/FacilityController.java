@@ -1,11 +1,15 @@
 package com.his.hisbackend.controller;
 
 import com.his.hisbackend.model.Facility;
+import com.his.hisbackend.service.CloudinaryService;
 import com.his.hisbackend.service.FacilityService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -13,9 +17,11 @@ import java.util.List;
 public class FacilityController {
     
     private final FacilityService facilityService;
+    private final CloudinaryService cloudinaryService;
     
-    public FacilityController(FacilityService facilityService) {
+    public FacilityController(FacilityService facilityService, CloudinaryService cloudinaryService) {
         this.facilityService = facilityService;
+        this.cloudinaryService = cloudinaryService;
     }
     
     @GetMapping("/public/facilities")
@@ -32,6 +38,16 @@ public class FacilityController {
     public ResponseEntity<Facility> getFacilityById(@PathVariable Long id) {
         Facility facility = facilityService.getFacilityById(id);
         return facility != null ? ResponseEntity.ok(facility) : ResponseEntity.notFound().build();
+    }
+    
+    @PostMapping("/admin/facilities/upload")
+    public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("file") MultipartFile file) {
+        try {
+            String imageUrl = cloudinaryService.uploadImage(file);
+            return ResponseEntity.ok(Map.of("url", imageUrl));
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload image"));
+        }
     }
     
     @PostMapping("/admin/facilities")

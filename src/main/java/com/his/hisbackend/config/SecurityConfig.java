@@ -42,6 +42,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/admin/achievements/upload").permitAll()
                 .requestMatchers("/api/v1/admin/downloads/upload").permitAll()
                 .requestMatchers("/api/v1/admin/news/upload").permitAll()
+                .requestMatchers("/api/v1/admin/facilities/upload").permitAll()
+                .requestMatchers("/api/v1/admin/gallery/upload").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

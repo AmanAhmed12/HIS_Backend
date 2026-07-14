@@ -2,10 +2,14 @@ package com.his.hisbackend.controller;
 
 import com.his.hisbackend.model.Download;
 import com.his.hisbackend.service.DownloadService;
+import com.his.hisbackend.service.CloudinaryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -13,9 +17,11 @@ import java.util.List;
 public class DownloadController {
     
     private final DownloadService downloadService;
+    private final CloudinaryService cloudinaryService;
     
-    public DownloadController(DownloadService downloadService) {
+    public DownloadController(DownloadService downloadService, CloudinaryService cloudinaryService) {
         this.downloadService = downloadService;
+        this.cloudinaryService = cloudinaryService;
     }
     
     @GetMapping("/public/downloads")
@@ -39,6 +45,23 @@ public class DownloadController {
     public ResponseEntity<Download> getDownloadById(@PathVariable Long id) {
         Download download = downloadService.getDownloadById(id);
         return download != null ? ResponseEntity.ok(download) : ResponseEntity.notFound().build();
+    }
+    
+    @PostMapping("/admin/downloads/upload")
+    public ResponseEntity<Map<String, String>> uploadFile(@RequestParam("file") MultipartFile file) {
+        try {
+            if (file.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "File is empty"));
+            }
+            String fileUrl = cloudinaryService.uploadImage(file);
+            return ResponseEntity.ok(Map.of("url", fileUrl));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload file: " + e.getMessage()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(Map.of("error", "Server error: " + e.getMessage()));
+        }
     }
     
     @PostMapping("/admin/downloads")

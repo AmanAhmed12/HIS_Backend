@@ -43,10 +43,17 @@ public class AchievementController {
     @PostMapping("/admin/achievements/upload")
     public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("file") MultipartFile file) {
         try {
+            if (file.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "File is empty"));
+            }
             String imageUrl = cloudinaryService.uploadImage(file);
             return ResponseEntity.ok(Map.of("url", imageUrl));
         } catch (IOException e) {
-            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload image"));
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to upload image: " + e.getMessage()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(Map.of("error", "Server error: " + e.getMessage()));
         }
     }
     

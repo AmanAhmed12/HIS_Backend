@@ -92,6 +92,12 @@
 <version>1.33.0</version>
 </dependency>
 
+        <!-- JavaMail for Email -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
